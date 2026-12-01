@@ -35,6 +35,8 @@ export const CONTRACTS = {
   // Madrox (lead gen for contractors): a homeowner asked for a quote. Critical because a person has to call them
   // back, and speed-to-lead decides whether that job is won. Which site and channel only; never who.
   'madrox.lead.created': { sources: ['madrox'], priority: 'critical', data: { site: 'string', channel: 'string', project: 'string' }, match: { site: /^[a-z0-9.-]{1,253}$/, channel: /^[a-z][a-z-]{0,30}$/, project: /^[A-Za-z &-]{1,60}$/ } },
+  // A homeowner accepted a madrox quote: book the job. The amount only; never who.
+  'madrox.quote.accepted': { sources: ['madrox'], priority: 'critical', data: { site: 'string', cents: 'number' }, match: { site: /^[a-z0-9.-]{1,253}$/ } },
   'coldgas.run.scored': { sources: ['cold-gas'], priority: 'normal', data: { course: 'string', total: 'number', tier: '?string' } },
 };
 
