@@ -5,7 +5,7 @@
 
 // The apps that publish their own events (a Worker with a CUE binding whose props.source is the app). One
 // list, so adding an app producer is one line here plus one binding in that app's wrangler config.
-export const APP_SOURCES = ['cold-gas'];
+export const APP_SOURCES = ['cold-gas', 'madrox'];
 const SLUG = /^[a-z0-9][a-z0-9-]{0,40}$/;
 export const FUNNEL_STEPS = ['opened', 'started', 'finished'];
 
@@ -32,6 +32,9 @@ export const CONTRACTS = {
   // makes of its own stack or code path), never a message, which could hold what a person typed.
   'app.error': { sources: APP_SOURCES, priority: 'normal', data: { app: 'string', kind: 'string', fingerprint: 'string' }, match: { app: SLUG, kind: /^[a-z][a-z0-9_.-]{0,39}$/, fingerprint: /^[A-Za-z0-9_-]{6,64}$/ } },
   'app.funnel': { sources: APP_SOURCES, priority: 'normal', data: { app: 'string', step: 'string' }, match: { app: SLUG, step: new RegExp(`^(${FUNNEL_STEPS.join('|')})$`) } },
+  // Madrox (lead gen for contractors): a homeowner asked for a quote. Critical because a person has to call them
+  // back, and speed-to-lead decides whether that job is won. Which site and channel only; never who.
+  'madrox.lead.created': { sources: ['madrox'], priority: 'critical', data: { site: 'string', channel: 'string', project: 'string' }, match: { site: /^[a-z0-9.-]{1,253}$/, channel: /^[a-z][a-z-]{0,30}$/, project: /^[A-Za-z &-]{1,60}$/ } },
   'coldgas.run.scored': { sources: ['cold-gas'], priority: 'normal', data: { course: 'string', total: 'number', tier: '?string' } },
 };
 
